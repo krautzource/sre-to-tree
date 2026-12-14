@@ -9,7 +9,7 @@ tape('postprocessingDescendant()', async (t) => {
   sre2tree(svg); // NOTE with SVG output, rewrite the SVG node cf. krautzource/sre-to-tree#6
 
   // testing clean up with the only use case observed in the wild: image elements
-  t.equal(svg.querySelector('image').getAttribute('role'), 'presentation', 'Image element gets role=presentation');
+  t.equal(svg.querySelector('image').getAttribute('role'), 'none', 'Image element gets role=none');
   t.notOk(svg.querySelector('image').hasAttribute('aria-label'), 'Image element has aria-label removed');
   t.notOk(svg.querySelector('image').hasAttribute('aria-braillelabel'), 'Image element has aria-braillelabel removed');
 });

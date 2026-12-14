@@ -3,7 +3,7 @@
  * @param {Node} node current node
  */
 const generateLabelAndRole = function (node) {
-  node.setAttribute('role', 'presentation'); // TODO: remove?
+  node.setAttribute('role', 'none');
   node.setAttribute('aria-hidden', 'true'); // TODO: remove?
   if (!node.hasAttribute('data-semantic-speech')) {
     return;
@@ -83,9 +83,9 @@ const generateSemanticIdTable = (nodes) => {
 const postprocessingDescendant = (child) => {
   // skip nodes we processed
   if (child.hasAttribute('data-label')) return;
-  // general rule: make it presentation (removing it from the accessibility tree)
+  // general rule: make it presentational
   if (child.tagName.toUpperCase() !== 'A' || !child.hasAttribute('href')) {
-    child.setAttribute('role', 'presentation'); // TODO: remove?
+    child.setAttribute('role', 'none');
     child.removeAttribute('aria-label');
     child.removeAttribute('aria-braillelabel');
     return;
@@ -104,7 +104,7 @@ const postprocessingDescendant = (child) => {
   }
   // move all attributes
   [...firstSemanticChild.attributes].forEach(attr => {
-    if (attr.name === 'role') return; // don't move role(=presentation) to link
+    if (attr.name === 'role') return; // don't move role(=none) to link
     if (attr.name === 'aria-hidden') return; // don't move aria-hidden to link
     child.setAttribute(attr.name, attr.value);
     firstSemanticChild.removeAttribute(attr.name);
