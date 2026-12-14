@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.0.1](https://github.com/krautzource/sre-to-tree/compare/v5.0.0...v5.0.1) (2026-12-14)
+
+### Bug Fixes
+
+* **package:** update dev dependencies ([ea1c5ed](https://github.com/krautzource/sre-to-tree/commit/ea1c5edef60e965570272757c7d4cdd03555407f))
+* replace "presentation" with "none" ([890bccb](https://github.com/krautzource/sre-to-tree/commit/890bccbf6e6bcbfebb09ed08f0eb6ae74d6826e4)), closes [#32](https://github.com/krautzource/sre-to-tree/issues/32)
+
 ## [5.0.0](https://github.com/krautzource/sre-to-tree/compare/v4.0.3...v5.0.0) (2026-05-06)
 
 
